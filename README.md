@@ -1,25 +1,35 @@
-# Touchline — Euro Soccer Tipping App
+# Touchline — Football Tipping App
 
-A responsive, browser-based Euro football tipping pool. Make score predictions, track your picks, and see a sample leaderboard.
+A responsive browser-based tipping app for the English Premier League, Serie A, La Liga, Ligue 1, and Bundesliga. Match fixtures and final scores are fetched from ESPN's public soccer scoreboard endpoints.
 
 ## Run it
 
-Open `index.html` in a modern browser. No build step or dependencies are required. You can also serve the folder with any static web server.
+Serve the repository as a static site or open `index.html` in a modern browser. No build step or API key is required. Network access is needed to load ESPN data. (Some browsers restrict network requests when a page is opened directly as a `file://` URL, so using a local static server is recommended.)
 
 ## Features
 
-- Responsive dashboard with match cards and tournament countdown
-- Score predictions validated and saved in browser `localStorage`
-- Tip completion progress and sample leaderboard
-- Fixtures/leaderboard navigation, invite-link copy, and rules dialog
-- Keyboard-friendly controls and accessible labels
+- Select any of the five leagues
+- Load a chosen seven-day fixture window and navigate dates
+- Filter upcoming matches, live matches, and completed results
+- Enter and save score tips before a match starts; tips lock at kick-off
+- Automatically award 3 points for an exact score and 1 point for the correct result
+- Refresh fixtures and results automatically every five minutes
+- Store your tips in browser `localStorage`
 
-## Demo data and limitations
+## Data source and limitations
 
-Fixtures and leaderboard entries are illustrative sample data, not an official Euro 2028 schedule or live results. Tips are stored only in the current browser and are not shared across users. Replace the sample data in `app.js` and connect a backend/API for a real multi-user pool.
+The app calls ESPN's public, undocumented endpoints directly from the browser:
+
+- Premier League: `eng.1`
+- Serie A: `ita.1`
+- La Liga: `esp.1`
+- Ligue 1: `fra.1`
+- Bundesliga: `ger.1`
+
+These endpoints are unofficial and unsupported by ESPN, and may change, be rate-limited, or become unavailable. No API key is used. Network/CORS behavior may vary. Fixtures and results are therefore only as current and complete as the data ESPN returns.
+
+This version is a single-browser app: tips and the displayed personal points are not shared with other users. There is no account system, server database, invitation pool, or globally shared leaderboard yet. ESPN data is used for fixtures and completed match scores; the app does not import odds or predictions.
 
 ## Customize
 
-- Edit the `matches` and `players` arrays in `app.js`.
-- Change the tournament countdown target in `countdown()` in `app.js`.
-- Adjust branding, colors, and layout in `index.html` and `styles.css`.
+League codes and API setup are in `app.js`; visual design is in `index.html` and `styles.css`.
